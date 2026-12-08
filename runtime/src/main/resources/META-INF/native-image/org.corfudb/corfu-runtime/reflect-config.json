@@ -1,0 +1,2172 @@
+[
+  {
+    "name": "com.github.luben.zstd.AutoCloseBase"
+  },
+  {
+    "name": "com.google.common.util.concurrent.AbstractFutureState",
+    "fields": [
+      {
+        "name": "listenersField"
+      },
+      {
+        "name": "valueField"
+      },
+      {
+        "name": "waitersField"
+      }
+    ]
+  },
+  {
+    "name": "com.google.common.util.concurrent.AbstractFutureState$Waiter",
+    "fields": [
+      {
+        "name": "next"
+      },
+      {
+        "name": "thread"
+      }
+    ]
+  },
+  {
+    "name": "com.google.gson.internal.bind.JavaTimeTypeAdapters",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.protobuf.Any",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.Any$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$DescriptorProto",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$DescriptorProto$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$FeatureSet",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$FieldDescriptorProto",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$FileDescriptorProto",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$FileDescriptorProto$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$FileDescriptorSet",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$FileOptions",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$MessageOptions",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$MessageOptions$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.DescriptorProtos$UninterpretedOption",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.Empty",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.Empty$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.ExtensionRegistry",
+    "methods": [
+      {
+        "name": "getEmptyRegistry",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "com.google.protobuf.StringValue",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.StringValue$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.Timestamp",
+    "allPublicMethods": true
+  },
+  {
+    "name": "com.google.protobuf.Timestamp$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "io.netty.buffer.AbstractByteBufAllocator"
+  },
+  {
+    "name": "io.netty.buffer.AdaptivePoolingAllocator$Magazine"
+  },
+  {
+    "name": "io.netty.buffer.AdaptivePoolingAllocator$SizeClassedChunk"
+  },
+  {
+    "name": "io.netty.channel.AbstractChannelHandlerContext"
+  },
+  {
+    "name": "io.netty.channel.ChannelException"
+  },
+  {
+    "name": "io.netty.channel.ChannelOutboundBuffer"
+  },
+  {
+    "name": "io.netty.channel.DefaultChannelConfig"
+  },
+  {
+    "name": "io.netty.channel.DefaultChannelPipeline"
+  },
+  {
+    "name": "io.netty.channel.DefaultChannelPipeline$HeadContext"
+  },
+  {
+    "name": "io.netty.channel.DefaultChannelPipeline$TailContext"
+  },
+  {
+    "name": "io.netty.channel.DefaultFileRegion",
+    "fields": [
+      {
+        "name": "file"
+      },
+      {
+        "name": "transferred"
+      }
+    ]
+  },
+  {
+    "name": "io.netty.channel.epoll.LinuxSocket"
+  },
+  {
+    "name": "io.netty.channel.epoll.Native"
+  },
+  {
+    "name": "io.netty.channel.epoll.NativeDatagramPacketArray$NativeDatagramPacket",
+    "fields": [
+      {
+        "name": "count"
+      },
+      {
+        "name": "memoryAddress"
+      },
+      {
+        "name": "recipientAddr"
+      },
+      {
+        "name": "recipientAddrLen"
+      },
+      {
+        "name": "recipientPort"
+      },
+      {
+        "name": "recipientScopeId"
+      },
+      {
+        "name": "segmentSize"
+      },
+      {
+        "name": "senderAddr"
+      },
+      {
+        "name": "senderAddrLen"
+      },
+      {
+        "name": "senderPort"
+      },
+      {
+        "name": "senderScopeId"
+      }
+    ]
+  },
+  {
+    "name": "io.netty.channel.epoll.NativeStaticallyReferencedJniMethods"
+  },
+  {
+    "name": "io.netty.channel.socket.nio.NioSocketChannel",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "io.netty.channel.unix.Buffer"
+  },
+  {
+    "name": "io.netty.channel.unix.DatagramSocketAddress",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "byte[]",
+          "int",
+          "int",
+          "int",
+          "io.netty.channel.unix.DatagramSocketAddress"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "io.netty.channel.unix.DomainDatagramSocketAddress",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "byte[]",
+          "int",
+          "io.netty.channel.unix.DomainDatagramSocketAddress"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "io.netty.channel.unix.ErrorsStaticallyReferencedJniMethods"
+  },
+  {
+    "name": "io.netty.channel.unix.FileDescriptor"
+  },
+  {
+    "name": "io.netty.channel.unix.LimitsStaticallyReferencedJniMethods"
+  },
+  {
+    "name": "io.netty.channel.unix.PeerCredentials",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "int",
+          "int",
+          "int[]"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "io.netty.channel.unix.Socket"
+  },
+  {
+    "name": "io.netty.handler.codec.LengthFieldBasedFrameDecoder"
+  },
+  {
+    "name": "io.netty.handler.codec.LengthFieldPrepender"
+  },
+  {
+    "name": "io.netty.handler.timeout.IdleStateHandler"
+  },
+  {
+    "name": "io.netty.handler.timeout.ReadTimeoutHandler"
+  },
+  {
+    "name": "io.netty.util.DefaultAttributeMap"
+  },
+  {
+    "name": "io.netty.util.ReferenceCountUtil"
+  },
+  {
+    "name": "io.netty.util.ResourceLeakDetector$DefaultResourceLeak"
+  },
+  {
+    "name": "io.netty.util.concurrent.ConcurrentSkipListIntObjMultimap"
+  },
+  {
+    "name": "io.netty.util.concurrent.ConcurrentSkipListIntObjMultimap$Index"
+  },
+  {
+    "name": "io.netty.util.concurrent.ConcurrentSkipListIntObjMultimap$Node"
+  },
+  {
+    "name": "io.netty.util.concurrent.DefaultPromise"
+  },
+  {
+    "name": "io.netty.util.concurrent.MpscIntQueue$MpscAtomicIntegerArrayQueue"
+  },
+  {
+    "name": "io.netty.util.concurrent.SingleThreadEventExecutor"
+  },
+  {
+    "name": "io.netty.util.internal.CleanerJava25$CleanableDirectBufferImpl",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.AutoCloseable",
+          "java.nio.ByteBuffer",
+          "long"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "io.netty.util.internal.NativeLibraryUtil",
+    "methods": [
+      {
+        "name": "loadLibrary",
+        "parameterTypes": [
+          "java.lang.String",
+          "boolean"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "io.netty.util.internal.shaded.org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueColdProducerFields"
+  },
+  {
+    "name": "io.netty.util.internal.shaded.org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueConsumerFields"
+  },
+  {
+    "name": "io.netty.util.internal.shaded.org.jctools.queues.atomic.BaseMpscLinkedAtomicArrayQueueProducerFields"
+  },
+  {
+    "name": "io.netty.util.internal.shaded.org.jctools.queues.atomic.MpmcAtomicArrayQueueConsumerIndexField"
+  },
+  {
+    "name": "io.netty.util.internal.shaded.org.jctools.queues.atomic.MpmcAtomicArrayQueueProducerIndexField"
+  },
+  {
+    "name": "java.io.FileDescriptor",
+    "fields": [
+      {
+        "name": "fd"
+      }
+    ]
+  },
+  {
+    "name": "java.io.IOException"
+  },
+  {
+    "name": "java.lang.Boolean",
+    "methods": [
+      {
+        "name": "getBoolean",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.lang.Class",
+    "methods": [
+      {
+        "name": "getModule",
+        "parameterTypes": []
+      },
+      {
+        "name": "isRecord",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.Module",
+    "methods": [
+      {
+        "name": "isNativeAccessEnabled",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.OutOfMemoryError"
+  },
+  {
+    "name": "java.lang.ProcessHandle",
+    "methods": [
+      {
+        "name": "current",
+        "parameterTypes": []
+      },
+      {
+        "name": "pid",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.RuntimeException"
+  },
+  {
+    "name": "java.lang.String",
+    "fields": [
+      {
+        "name": "value"
+      }
+    ]
+  },
+  {
+    "name": "java.lang.Thread",
+    "methods": [
+      {
+        "name": "isVirtual",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.foreign.Arena",
+    "methods": [
+      {
+        "name": "allocate",
+        "parameterTypes": [
+          "long"
+        ]
+      },
+      {
+        "name": "ofShared",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.foreign.MemorySegment",
+    "methods": [
+      {
+        "name": "address",
+        "parameterTypes": []
+      },
+      {
+        "name": "asByteBuffer",
+        "parameterTypes": []
+      },
+      {
+        "name": "ofBuffer",
+        "parameterTypes": [
+          "java.nio.Buffer"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.lang.invoke.MethodHandles",
+    "methods": [
+      {
+        "name": "byteArrayViewVarHandle",
+        "parameterTypes": [
+          "java.lang.Class",
+          "java.nio.ByteOrder"
+        ]
+      },
+      {
+        "name": "byteBufferViewVarHandle",
+        "parameterTypes": [
+          "java.lang.Class",
+          "java.nio.ByteOrder"
+        ]
+      },
+      {
+        "name": "privateLookupIn",
+        "parameterTypes": [
+          "java.lang.Class",
+          "java.lang.invoke.MethodHandles$Lookup"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.lang.invoke.MethodHandles$Lookup",
+    "methods": [
+      {
+        "name": "findVarHandle",
+        "parameterTypes": [
+          "java.lang.Class",
+          "java.lang.String",
+          "java.lang.Class"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.lang.invoke.VarHandle",
+    "methods": [
+      {
+        "name": "acquireFence",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.management.ManagementFactory",
+    "methods": [
+      {
+        "name": "getRuntimeMXBean",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.management.RuntimeMXBean",
+    "methods": [
+      {
+        "name": "getInputArguments",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.lang.reflect.RecordComponent"
+  },
+  {
+    "name": "java.net.InetSocketAddress",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String",
+          "int"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.net.PortUnreachableException"
+  },
+  {
+    "name": "java.nio.Buffer",
+    "fields": [
+      {
+        "name": "address"
+      },
+      {
+        "name": "limit"
+      },
+      {
+        "name": "position"
+      }
+    ],
+    "methods": [
+      {
+        "name": "limit",
+        "parameterTypes": []
+      },
+      {
+        "name": "position",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.nio.ByteBuffer",
+    "methods": [
+      {
+        "name": "alignedSlice",
+        "parameterTypes": [
+          "int"
+        ]
+      },
+      {
+        "name": "put",
+        "parameterTypes": [
+          "int",
+          "java.nio.ByteBuffer",
+          "int",
+          "int"
+        ]
+      },
+      {
+        "name": "put",
+        "parameterTypes": [
+          "int",
+          "byte[]",
+          "int",
+          "int"
+        ]
+      },
+      {
+        "name": "slice",
+        "parameterTypes": [
+          "int",
+          "int"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "java.nio.DirectByteBuffer"
+  },
+  {
+    "name": "java.nio.channels.ClosedChannelException",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.nio.channels.FileChannel"
+  },
+  {
+    "name": "java.nio.channels.spi.SelectorProvider"
+  },
+  {
+    "name": "java.sql.Date"
+  },
+  {
+    "name": "libcore.io.Memory"
+  },
+  {
+    "name": "org.corfudb.protocols.wireprotocol.ClientHandshakeHandler"
+  },
+  {
+    "name": "org.corfudb.protocols.wireprotocol.NettyCorfuMessageDecoder"
+  },
+  {
+    "name": "org.corfudb.protocols.wireprotocol.NettyCorfuMessageEncoder"
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$ActiveCPStreamMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$ActiveCPStreamMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$CheckpointingStatus",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$CheckpointingStatus$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$CheckpointingStatus$StatusType",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$StringKey",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuCompactorManagement$StringKey$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$ConsistencyModel",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$PersistenceOptions",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$PersistenceOptions$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$ReplicationLogicalGroup",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$ReplicationLogicalGroup$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$SchemaOptions",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$SchemaOptions$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$SecondaryIndex",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$SecondaryIndex$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuOptions$SizeComputationModel",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$ProtobufFileDescriptor",
+    "methods": [
+      {
+        "name": "getDefaultInstance",
+        "parameterTypes": []
+      }
+    ],
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$ProtobufFileDescriptor$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$ProtobufFileName",
+    "methods": [
+      {
+        "name": "getDefaultInstance",
+        "parameterTypes": []
+      }
+    ],
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$ProtobufFileName$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$Record",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$Record$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableDescriptors",
+    "methods": [
+      {
+        "name": "getDefaultInstance",
+        "parameterTypes": []
+      }
+    ],
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableDescriptors$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableDescriptors$Builder$FileDescriptorsConverter",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableDescriptors$FileDescriptorsDefaultEntryHolder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableMetadata",
+    "methods": [
+      {
+        "name": "getDefaultInstance",
+        "parameterTypes": []
+      }
+    ],
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableMetadata$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableName",
+    "methods": [
+      {
+        "name": "getDefaultInstance",
+        "parameterTypes": []
+      }
+    ],
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$TableName$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$Timestamp",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.CorfuStoreMetadata$Timestamp$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ClientDestinationInfoKey",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ClientDestinationInfoKey$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ClientRegistrationId",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ClientRegistrationId$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ClientRegistrationInfo",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ClientRegistrationInfo$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$DestinationInfoVal",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$DestinationInfoVal$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationEntryMetadataMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationEntryMetadataMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationEntryMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationEntryMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationEntryType",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationLeadershipLossResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationLeadershipLossResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationLeadershipRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationLeadershipRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationLeadershipResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationLeadershipResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationMetadataRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationMetadataRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationMetadataResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$LogReplicationMetadataResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.LogReplication$ReplicationModel",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.Queue$CorfuGuidMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.Queue$CorfuGuidMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.Queue$CorfuQueueIdMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.Queue$CorfuQueueIdMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.Queue$CorfuQueueMetadataMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.Queue$CorfuQueueMetadataMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.clients.BaseClient",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.runtime.clients.IClientRouter",
+          "long",
+          "java.util.UUID"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.clients.LayoutClient",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.runtime.clients.IClientRouter",
+          "long",
+          "java.util.UUID"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.clients.LogUnitClient",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.runtime.clients.IClientRouter",
+          "long",
+          "java.util.UUID"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.clients.ManagementClient",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.runtime.clients.IClientRouter",
+          "long",
+          "java.util.UUID"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.clients.NettyClientRouter"
+  },
+  {
+    "name": "org.corfudb.runtime.clients.NettyClientRouter$1"
+  },
+  {
+    "name": "org.corfudb.runtime.clients.SequencerClient",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.runtime.clients.IClientRouter",
+          "long",
+          "java.util.UUID"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.collections.ImmutableCorfuTable",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      },
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.runtime.collections.Index$Registry"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.collections.PersistentCorfuTable",
+    "methods": [
+      {
+        "name": "getTypeToken",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.runtime.proto.FileSystemStats",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.FileSystemStats$BatchProcessorStatus",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.FileSystemStats$FileSystemStatsMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.FileSystemStats$FileSystemStatsMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.FileSystemStats$PartitionAttributeStatsMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.FileSystemStats$PartitionAttributeStatsMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.LogData",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.LogData$LogDataMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.LogData$LogDataMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.LogData$ReadResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.LogData$ReadResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.NodeConnectivity",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.NodeConnectivity$ConnectivityEntryMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.NodeConnectivity$ConnectivityEntryMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.NodeConnectivity$NodeConnectivityMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.NodeConnectivity$NodeConnectivityMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.NodeConnectivity$NodeConnectivityType",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$LayoutMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$LayoutMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$SequencerMetricsMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$SequencerMetricsMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$SequencerMetricsMsg$SequencerStatus",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$StreamAddressRangeMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$StreamAddressRangeMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$StreamAddressSpaceMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$StreamAddressSpaceMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$TokenMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$TokenMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$UuidMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$UuidMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$UuidToLongPairMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$UuidToLongPairMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$UuidToStreamAddressSpacePairMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.RpcCommon$UuidToStreamAddressSpacePairMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$BootstrappedErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$BootstrappedErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$DataCorruptionErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$DataCorruptionErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$NotBootstrappedErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$NotBootstrappedErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$NotReadyErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$NotReadyErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$OverwriteErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$OverwriteErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$ServerErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$ServerErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$ServerErrorMsg$ErrorCase",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$TrimmedErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$TrimmedErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$UnknownErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$UnknownErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$WrongClusterErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$WrongClusterErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$WrongEpochErrorMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.ServerErrors$WrongEpochErrorMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.TxResolution",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.TxResolution$TxResolutionInfoMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.TxResolution$TxResolutionInfoMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.TxResolution$UuidToListOfBytesPairMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.TxResolution$UuidToListOfBytesPairMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$AddNodeWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$AddNodeWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$CreatedWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$CreatedWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$ForceRemoveNodeWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$ForceRemoveNodeWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$HealNodeWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$HealNodeWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$QueriedWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$QueriedWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$QueryWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$QueryWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$RemoveNodeWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$RemoveNodeWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$RestoreRedundancyMergeSegmentsWorkflowMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.Workflows$RestoreRedundancyMergeSegmentsWorkflowMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$HandshakeRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$HandshakeRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$HandshakeResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$HandshakeResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$PingRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$PingRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$PingResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$PingResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$ResetRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$ResetRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$ResetResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$ResetResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$RestartRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$RestartRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$RestartResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$RestartResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$SealRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$SealRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$SealResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Base$SealResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$HeaderMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$HeaderMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$PriorityLevel",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ProtocolVersionMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ProtocolVersionMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$RequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$RequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$RequestPayloadMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$RequestPayloadMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$RequestPayloadMsg$PayloadCase",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ResponsePayloadMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ResponsePayloadMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.CorfuMessage$ResponsePayloadMsg$PayloadCase",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$BootstrapLayoutRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$BootstrapLayoutRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$BootstrapLayoutResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$BootstrapLayoutResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$CommitLayoutRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$CommitLayoutRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$CommitLayoutResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$CommitLayoutResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$LayoutRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$LayoutRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$LayoutResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$LayoutResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$PrepareLayoutRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$PrepareLayoutRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$PrepareLayoutResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$PrepareLayoutResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$ProposeLayoutRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$ProposeLayoutRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$ProposeLayoutResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Layout$ProposeLayoutResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CommittedTailRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CommittedTailRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CommittedTailResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CommittedTailResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CompactRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CompactRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CompactResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$CompactResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$FlushCacheRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$FlushCacheRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$FlushCacheResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$FlushCacheResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$InspectAddressesRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$InspectAddressesRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$InspectAddressesResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$InspectAddressesResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$KnownAddressRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$KnownAddressRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$KnownAddressResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$KnownAddressResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$LogAddressSpaceRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$LogAddressSpaceRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$LogAddressSpaceResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$LogAddressSpaceResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$RangeWriteLogRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$RangeWriteLogRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$RangeWriteLogResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$RangeWriteLogResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ReadLogRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ReadLogRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ReadLogResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ReadLogResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ResetLogUnitRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ResetLogUnitRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ResetLogUnitResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$ResetLogUnitResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TailRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TailRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TailRequestMsg$Type",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TailResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TailResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimLogRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimLogRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimLogResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimLogResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimMarkRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimMarkRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimMarkResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$TrimMarkResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$UpdateCommittedTailRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$UpdateCommittedTailRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$UpdateCommittedTailResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$UpdateCommittedTailResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$WriteLogRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$WriteLogRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$WriteLogResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.LogUnit$WriteLogResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$BootstrapManagementRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$BootstrapManagementRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$BootstrapManagementResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$BootstrapManagementResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$HealFailureRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$HealFailureRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$HealFailureResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$HealFailureResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ManagementLayoutRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ManagementLayoutRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ManagementLayoutResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ManagementLayoutResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$OrchestratorRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$OrchestratorRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$OrchestratorRequestMsg$PayloadCase",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$OrchestratorResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$OrchestratorResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$OrchestratorResponseMsg$PayloadCase",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$QueryNodeRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$QueryNodeRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$QueryNodeResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$QueryNodeResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ReportFailureRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ReportFailureRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ReportFailureResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Management$ReportFailureResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$BootstrapSequencerRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$BootstrapSequencerRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$BootstrapSequencerResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$BootstrapSequencerResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerMetricsRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerMetricsRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerMetricsResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerMetricsResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerTrimRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerTrimRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerTrimResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$SequencerTrimResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$StreamsAddressRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$StreamsAddressRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$StreamsAddressRequestMsg$Type",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$StreamsAddressResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$StreamsAddressResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$TokenRequestMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$TokenRequestMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$TokenRequestMsg$TokenRequestType",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$TokenResponseMsg",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$TokenResponseMsg$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.proto.service.Sequencer$TokenResponseMsg$TokenType",
+    "allPublicMethods": true
+  },
+  {
+    "name": "org.corfudb.runtime.view.Layout",
+    "fields": [
+      {
+        "name": "clusterId"
+      },
+      {
+        "name": "epoch"
+      },
+      {
+        "name": "layoutServers"
+      },
+      {
+        "name": "segments"
+      },
+      {
+        "name": "sequencers"
+      },
+      {
+        "name": "unresponsiveServers"
+      }
+    ],
+    "unsafeAllocated": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "org.corfudb.runtime.view.Layout$LayoutSegment",
+    "fields": [
+      {
+        "name": "end"
+      },
+      {
+        "name": "replicationMode"
+      },
+      {
+        "name": "start"
+      },
+      {
+        "name": "stripes"
+      }
+    ],
+    "unsafeAllocated": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "org.corfudb.runtime.view.Layout$LayoutStripe",
+    "fields": [
+      {
+        "name": "logServers"
+      }
+    ],
+    "unsafeAllocated": true,
+    "allDeclaredFields": true
+  },
+  {
+    "name": "org.corfudb.runtime.view.Layout$ReplicationMode",
+    "fields": [
+      {
+        "name": "CHAIN_REPLICATION"
+      },
+      {
+        "name": "NO_REPLICATION"
+      }
+    ]
+  },
+  {
+    "name": "org.corfudb.util.retry.ExponentialBackoffRetry",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "org.corfudb.util.retry.IRetryable"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.management.VMManagementImpl",
+    "fields": [
+      {
+        "name": "compTimeMonitoringSupport"
+      },
+      {
+        "name": "currentThreadCpuTimeSupport"
+      },
+      {
+        "name": "objectMonitorUsageSupport"
+      },
+      {
+        "name": "otherThreadCpuTimeSupport"
+      },
+      {
+        "name": "remoteDiagnosticCommandsSupport"
+      },
+      {
+        "name": "synchronizerUsageSupport"
+      },
+      {
+        "name": "threadAllocatedMemorySupport"
+      },
+      {
+        "name": "threadContentionMonitoringSupport"
+      }
+    ]
+  },
+  {
+    "name": "sun.misc.Unsafe",
+    "fields": [
+      {
+        "name": "theUnsafe"
+      }
+    ],
+    "methods": [
+      {
+        "name": "allocateInstance",
+        "parameterTypes": [
+          "java.lang.Class"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.nio.ch.FileChannelImpl",
+    "fields": [
+      {
+        "name": "fd"
+      }
+    ]
+  },
+  {
+    "name": "sun.nio.ch.SelectorImpl"
+  },
+  {
+    "name": "sun.security.provider.MD5",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.NativePRNG",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.security.SecureRandomParameters"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "sun.security.provider.SHA",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "sun.text.resources.cldr.FormatData"
+  }
+]

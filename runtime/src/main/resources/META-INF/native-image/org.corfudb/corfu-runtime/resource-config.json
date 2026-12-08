@@ -1,0 +1,19 @@
+{
+  "resources": {
+    "includes": [
+      {
+        "pattern": "\\QMETA-INF/native/libnetty_transport_native_epoll_x86_64.so\\E"
+      },
+      {
+        "pattern": "\\QMETA-INF/services/java.nio.channels.spi.SelectorProvider\\E"
+      },
+      {
+        "pattern": "\\Qgit.properties\\E"
+      },
+      {
+        "pattern": "linux/amd64/libzstd-jni-.*\\.so"
+      }
+    ]
+  },
+  "bundles": []
+}

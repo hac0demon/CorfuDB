@@ -1,0 +1,46 @@
+[
+  {
+    "name": "samples.protobuf.PersonProfile",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.PersonProfile$Name",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.PersonProfile$Name$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.PersonProfile$Person",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.PersonProfile$Person$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.Vehicle",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.Vehicle$Car",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.Vehicle$Car$Builder",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.WorkExperience",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.WorkExperience$Experience",
+    "allPublicMethods": true
+  },
+  {
+    "name": "samples.protobuf.WorkExperience$Experience$Builder",
+    "allPublicMethods": true
+  }
+]
