@@ -9,6 +9,8 @@ import org.corfudb.runtime.view.ObjectsView;
 import org.corfudb.runtime.view.SMRObject;
 import org.corfudb.util.serializer.Serializers;
 import org.junit.jupiter.api.Test;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import org.mockito.InOrder;
 
 import java.nio.charset.StandardCharsets;
@@ -153,6 +155,27 @@ class CorfuKVTemplateTest {
     }
 
     @Test
+    void persistedValuesArePrimitiveSerializableAsciiStrings() {
+        InMemoryCorfuTable table = new InMemoryCorfuTable();
+        CorfuKVTemplate<String, byte[]> template =
+                new CorfuKVTemplate<>(table, String.class, byte[].class);
+
+        byte[] payload = new byte[]{0, 1, -1, 127};
+        template.put("binary-key", payload);
+
+        String stored = table.entryStream()
+                .findFirst()
+                .orElseThrow()
+                .getValue();
+        assertThat(stored).matches("^[A-Za-z0-9_-]+$");
+
+        ByteBuf buffer = Unpooled.buffer();
+        Serializers.PRIMITIVE.serialize(stored, buffer);
+        assertThat(Serializers.PRIMITIVE.deserialize(buffer, null)).isEqualTo(stored);
+        assertThat(template.get("binary-key")).isEqualTo(payload);
+    }
+
+    @Test
     void worksInSimulatedNativeImageRuntimeMode() {
         String previous = System.getProperty("org.graalvm.nativeimage.imagecode");
         System.setProperty("org.graalvm.nativeimage.imagecode", "runtime");
@@ -248,8 +271,8 @@ class CorfuKVTemplateTest {
         CorfuRuntime runtime = mock(CorfuRuntime.class);
         ObjectsView objectsView = mock(ObjectsView.class);
         @SuppressWarnings("unchecked")
-        PersistentCorfuTable<String, byte[]> mockTable = mock(PersistentCorfuTable.class);
-        SMRObject.Builder<PersistentCorfuTable<String, byte[]>> builder =
+        PersistentCorfuTable<String, String> mockTable = mock(PersistentCorfuTable.class);
+        SMRObject.Builder<PersistentCorfuTable<String, String>> builder =
                 createBuilderMock(mockTable);
 
         when(runtime.connect()).thenReturn(runtime);
@@ -280,8 +303,8 @@ class CorfuKVTemplateTest {
         CorfuRuntime runtime = mock(CorfuRuntime.class);
         ObjectsView objectsView = mock(ObjectsView.class);
         @SuppressWarnings("unchecked")
-        PersistentCorfuTable<String, byte[]> mockTable = mock(PersistentCorfuTable.class);
-        SMRObject.Builder<PersistentCorfuTable<String, byte[]>> builder =
+        PersistentCorfuTable<String, String> mockTable = mock(PersistentCorfuTable.class);
+        SMRObject.Builder<PersistentCorfuTable<String, String>> builder =
                 createBuilderMock(mockTable);
 
         when(runtime.getObjectsView()).thenReturn(objectsView);
@@ -298,12 +321,12 @@ class CorfuKVTemplateTest {
 
         template.put("k1", "v1");
 
-        verify(builder).setTypeToken(PersistentCorfuTable.<String, byte[]>getTypeToken());
+        verify(builder).setTypeToken(PersistentCorfuTable.<String, String>getTypeToken());
         verify(builder).setStreamName("app$items");
         verify(builder).setSerializer(Serializers.PRIMITIVE);
         verify(builder).addOpenOption(ObjectOpenOption.NO_CACHE);
         verify(builder).open();
-        verify(mockTable).insert(anyString(), any(byte[].class));
+        verify(mockTable).insert(anyString(), anyString());
 
         CorfuKVTemplate<String, String> defaultNsTemplate =
                 new CorfuKVTemplate<>(runtime, "items", String.class, String.class);
@@ -323,14 +346,14 @@ class CorfuKVTemplateTest {
     private CorfuKVTemplate<String, String> createTemplateWithMockedRuntime(
             CorfuRuntime runtime, ObjectsView objectsView, InMemoryCorfuTable delegate) {
         @SuppressWarnings("unchecked")
-        PersistentCorfuTable<String, byte[]> proxyTable = mock(PersistentCorfuTable.class);
+        PersistentCorfuTable<String, String> proxyTable = mock(PersistentCorfuTable.class);
         when(proxyTable.get(any())).thenAnswer(inv -> delegate.get(inv.getArgument(0)));
         doAnswer(inv -> {
             delegate.insert(inv.getArgument(0), inv.getArgument(1));
             return null;
-        }).when(proxyTable).insert(anyString(), any(byte[].class));
+        }).when(proxyTable).insert(anyString(), anyString());
 
-        SMRObject.Builder<PersistentCorfuTable<String, byte[]>> builder =
+        SMRObject.Builder<PersistentCorfuTable<String, String>> builder =
                 createBuilderMock(proxyTable);
         when(objectsView.<PersistentCorfuTable<String, byte[]>>build()).thenReturn(builder);
 
@@ -339,8 +362,8 @@ class CorfuKVTemplateTest {
     }
 
     @SuppressWarnings("unchecked")
-    private SMRObject.Builder<PersistentCorfuTable<String, byte[]>> createBuilderMock(
-            PersistentCorfuTable<String, byte[]> table) {
+    private SMRObject.Builder<PersistentCorfuTable<String, String>> createBuilderMock(
+            PersistentCorfuTable<String, String> table) {
         return mock(SMRObject.Builder.class, invocation -> {
             if ("open".equals(invocation.getMethod().getName())) {
                 return table;
@@ -416,12 +439,12 @@ class CorfuKVTemplateTest {
     /**
      * Minimal {@link ConcurrentHashMap}-backed {@link ICorfuTable} test double.
      */
-    private static final class InMemoryCorfuTable implements ICorfuTable<String, byte[]> {
+    private static final class InMemoryCorfuTable implements ICorfuTable<String, String> {
 
-        private final Map<String, byte[]> store = new ConcurrentHashMap<>();
+        private final Map<String, String> store = new ConcurrentHashMap<>();
 
         @Override
-        public void insert(String key, byte[] value) {
+        public void insert(String key, String value) {
             store.put(key, value);
         }
 
@@ -435,13 +458,13 @@ class CorfuKVTemplateTest {
         }
 
         @Override
-        public <I> Iterable<Map.Entry<String, byte[]>> getByIndex(
+        public <I> Iterable<Map.Entry<String, String>> getByIndex(
                 Index.Name indexName, I indexKey) {
             return Collections.emptyList();
         }
 
         @Override
-        public byte[] get(Object key) {
+        public String get(Object key) {
             return store.get(key);
         }
 
@@ -451,7 +474,7 @@ class CorfuKVTemplateTest {
         }
 
         @Override
-        public Stream<Map.Entry<String, byte[]>> entryStream() {
+        public Stream<Map.Entry<String, String>> entryStream() {
             return store.entrySet().stream();
         }
 

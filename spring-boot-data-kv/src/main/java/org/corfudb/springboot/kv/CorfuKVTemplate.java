@@ -1,6 +1,8 @@
 package org.corfudb.springboot.kv;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Base64;
@@ -19,9 +21,11 @@ import org.corfudb.util.serializer.Serializers;
 /**
  * GraalVM native-image compatible key-value template backed by a CorfuDB {@link ICorfuTable}.
  *
- * <p>Keys are encoded as unpadded URL-safe Base64 ASCII strings and values are stored as raw
- * {@code byte[]} payloads using {@link Serializers#PRIMITIVE}, avoiding {@code JsonSerializer}
- * deserialization and {@code Class.forName} lookups that are unsupported in GraalVM native images.
+ * <p>Keys and values are encoded as unpadded URL-safe Base64 ASCII strings and stored in a
+ * {@code PersistentCorfuTable<String, String>} using {@link Serializers#PRIMITIVE}, avoiding
+ * {@code JsonSerializer} deserialization, {@code byte[]} payloads (which Corfu's primitive
+ * serializer cannot round-trip) and {@code Class.forName} lookups that are unsupported in
+ * GraalVM native images.
  *
  * @param <K> the key type
  * @param <V> the value type
@@ -36,7 +40,7 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
     private final boolean cacheEntries;
     private final boolean autoConnect;
     private final Gson gson;
-    private volatile ICorfuTable<String, byte[]> table;
+    private volatile ICorfuTable<String, String> table;
 
     /**
      * Creates a template backed by a {@link PersistentCorfuTable} opened lazily from the runtime.
@@ -71,7 +75,8 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
     }
 
     /**
-     * Creates a cached template in the {@code "default"} namespace without auto-connecting.
+     * Creates a cached template in the {@code "default"} namespace that lazily connects the
+     * runtime on first use when it is not connected yet.
      *
      * @param runtime the CorfuDB runtime
      * @param tableName the table name
@@ -83,18 +88,18 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
             String tableName,
             Class<K> keyType,
             Class<V> valueType) {
-        this(runtime, "default", tableName, keyType, valueType, true, false);
+        this(runtime, "default", tableName, keyType, valueType, true, true);
     }
 
     /**
      * Creates a template wrapping a pre-built {@link ICorfuTable} without an associated runtime.
      *
-     * @param table the pre-built Corfu table storing encoded keys and byte array values
+     * @param table the pre-built Corfu table storing encoded keys and Base64 value payloads
      * @param keyType the key class
      * @param valueType the value class
      */
     public CorfuKVTemplate(
-            ICorfuTable<String, byte[]> table,
+            ICorfuTable<String, String> table,
             Class<K> keyType,
             Class<V> valueType) {
         this.runtime = null;
@@ -108,7 +113,8 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
     }
 
     /**
-     * Creates a cached {@code String}-to-{@code String} template for the given stream.
+     * Creates a cached {@code String}-to-{@code String} template for the given stream that
+     * lazily connects the runtime on first use when it is not connected yet.
      *
      * @param runtime the CorfuDB runtime
      * @param namespace the optional table namespace
@@ -118,7 +124,7 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
     public static CorfuKVTemplate<String, String> createStringTemplate(
             CorfuRuntime runtime, String namespace, String tableName) {
         return new CorfuKVTemplate<>(
-                runtime, namespace, tableName, String.class, String.class, true, false);
+                runtime, namespace, tableName, String.class, String.class, true, true);
     }
 
     /**
@@ -174,11 +180,11 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
     public <T> T get(K key, Class<T> targetType) {
         Objects.requireNonNull(key, "Key must not be null");
         Objects.requireNonNull(targetType, "Target type must not be null");
-        byte[] bytes = getOrOpenTable().get(encodeKey(key));
-        if (bytes == null) {
+        String payload = getOrOpenTable().get(encodeKey(key));
+        if (payload == null) {
             return null;
         }
-        return decodeValue(bytes, targetType);
+        return decodeValue(payload, targetType);
     }
 
     @Override
@@ -218,8 +224,8 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
         getOrOpenTable().clear();
     }
 
-    private ICorfuTable<String, byte[]> getOrOpenTable() {
-        ICorfuTable<String, byte[]> current = this.table;
+    private ICorfuTable<String, String> getOrOpenTable() {
+        ICorfuTable<String, String> current = this.table;
         if (current != null) {
             return current;
         }
@@ -233,7 +239,7 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
                         ? ObjectOpenOption.CACHE
                         : ObjectOpenOption.NO_CACHE;
                 current = runtime.getObjectsView().build()
-                        .setTypeToken(PersistentCorfuTable.<String, byte[]>getTypeToken())
+                        .setTypeToken(PersistentCorfuTable.<String, String>getTypeToken())
                         .setStreamName(streamName)
                         .setSerializer(Serializers.PRIMITIVE)
                         .addOpenOption(openOption)
@@ -294,18 +300,20 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
         return gson.fromJson(raw, keyType);
     }
 
-    private byte[] encodeValue(V value) {
+    private String encodeValue(V value) {
+        byte[] payload;
         if (valueType == byte[].class) {
-            byte[] raw = (byte[]) value;
-            return Arrays.copyOf(raw, raw.length);
+            payload = (byte[]) value;
+        } else if (valueType == String.class) {
+            payload = ((String) value).getBytes(StandardCharsets.UTF_8);
+        } else {
+            payload = gson.toJson(value).getBytes(StandardCharsets.UTF_8);
         }
-        if (valueType == String.class) {
-            return ((String) value).getBytes(StandardCharsets.UTF_8);
-        }
-        return gson.toJson(value).getBytes(StandardCharsets.UTF_8);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(payload);
     }
 
-    private <T> T decodeValue(byte[] bytes, Class<T> targetType) {
+    private <T> T decodeValue(String payload, Class<T> targetType) {
+        byte[] bytes = Base64.getUrlDecoder().decode(payload);
         if (valueType == byte[].class) {
             if (targetType == byte[].class) {
                 return targetType.cast(Arrays.copyOf(bytes, bytes.length));

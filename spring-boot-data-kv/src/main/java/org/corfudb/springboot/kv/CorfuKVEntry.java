@@ -1,5 +1,6 @@
 package org.corfudb.springboot.kv;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 /**
@@ -112,12 +113,20 @@ public class CorfuKVEntry<V> {
         CorfuKVEntry<?> that = (CorfuKVEntry<?>) other;
         return updatedAtEpochMillis == that.updatedAtEpochMillis
                 && Objects.equals(key, that.key)
-                && Objects.equals(value, that.value);
+                && valuesEqual(value, that.value);
+    }
+
+    private static boolean valuesEqual(Object first, Object second) {
+        if (first instanceof byte[] && second instanceof byte[]) {
+            return Arrays.equals((byte[]) first, (byte[]) second);
+        }
+        return Objects.equals(first, second);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(key, value, updatedAtEpochMillis);
+        Object valueHash = value instanceof byte[] ? Arrays.hashCode((byte[]) value) : value;
+        return Objects.hash(key, valueHash, updatedAtEpochMillis);
     }
 
     @Override

@@ -43,7 +43,6 @@ public class CorfuKVAutoConfiguration {
         Objects.requireNonNull(properties, "properties must not be null");
         CorfuRuntime.CorfuRuntimeParameters.CorfuRuntimeParametersBuilder builder =
                 CorfuRuntime.CorfuRuntimeParameters.builder();
-        builder.cacheDisabled(!properties.isCacheEntries());
         builder.tlsEnabled(properties.isTlsEnabled());
         if (properties.getKeyStore() != null) {
             builder.keyStore(properties.getKeyStore());
@@ -87,7 +86,7 @@ public class CorfuKVAutoConfiguration {
                 String.class,
                 Object.class,
                 properties.isCacheEntries(),
-                !properties.isConnectOnStartup()
+                true
         );
     }
 
