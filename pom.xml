@@ -20,6 +20,7 @@
         <module>test</module>
         <module>it</module>
         <module>utils</module>
+        <module>spring-boot-data-kv</module>
     </modules>
 
     <packaging>pom</packaging>
