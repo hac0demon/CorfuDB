@@ -17,7 +17,7 @@ import org.springframework.aot.hint.annotation.Reflective;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
-@Reflective
+@Reflective(RegisterForReflectionProcessor.class)
 public @interface RegisterForReflection {
 
     /**

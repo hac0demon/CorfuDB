@@ -4,7 +4,9 @@ import org.corfudb.runtime.CorfuRuntime;
 import org.corfudb.runtime.collections.ImmutableCorfuTable;
 import org.corfudb.runtime.collections.PersistentCorfuTable;
 import org.junit.jupiter.api.Test;
+import org.springframework.aot.hint.MemberCategory;
 import org.springframework.aot.hint.RuntimeHints;
+import org.springframework.aot.hint.annotation.ReflectiveRuntimeHintsRegistrar;
 import org.springframework.aot.hint.predicate.RuntimeHintsPredicates;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -136,5 +138,58 @@ class CorfuKVAutoConfigurationTest {
         assertThat(RuntimeHintsPredicates.resource().forResource(
                 "META-INF/native-image/org.corfudb/spring-boot-data-kv/reflect-config.json"))
                 .accepts(hints);
+    }
+
+    @Test
+    void registerForReflectionAnnotationRegistersFieldsConstructorsAndTargets() {
+        RuntimeHints hints = new RuntimeHints();
+        new ReflectiveRuntimeHintsRegistrar().registerRuntimeHints(hints, AnnotatedHolder.class);
+
+        assertThat(RuntimeHintsPredicates.reflection()
+                .onType(AnnotatedHolder.class)
+                .withMemberCategories(
+                        MemberCategory.DECLARED_FIELDS,
+                        MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
+                        MemberCategory.INVOKE_PUBLIC_METHODS))
+                .accepts(hints);
+        assertThat(RuntimeHintsPredicates.reflection()
+                .onType(NestedPayload.class)
+                .withMemberCategories(
+                        MemberCategory.DECLARED_FIELDS,
+                        MemberCategory.INVOKE_DECLARED_CONSTRUCTORS))
+                .accepts(hints);
+    }
+
+    @Test
+    void bindsMultipleEndpointsAndTlsPropertiesOnRuntime() {
+        contextRunner
+                .withPropertyValues(
+                        "corfu.kv.connect-on-startup=false",
+                        "corfu.kv.endpoints=localhost:9001,localhost:9002",
+                        "corfu.kv.tls-enabled=false",
+                        "corfu.kv.key-store=/tmp/ks.jks",
+                        "corfu.kv.key-store-password-file=/tmp/ks.pass",
+                        "corfu.kv.trust-store=/tmp/ts.jks",
+                        "corfu.kv.trust-store-password-file=/tmp/ts.pass")
+                .run(context -> {
+                    CorfuRuntime runtime = context.getBean(CorfuRuntime.class);
+                    assertThat(runtime.getLayoutServers())
+                            .containsExactly("localhost:9001", "localhost:9002");
+                    assertThat(runtime.getParameters().getKeyStore()).isEqualTo("/tmp/ks.jks");
+                    assertThat(runtime.getParameters().getKsPasswordFile())
+                            .isEqualTo("/tmp/ks.pass");
+                    assertThat(runtime.getParameters().getTrustStore()).isEqualTo("/tmp/ts.jks");
+                    assertThat(runtime.getParameters().getTsPasswordFile())
+                            .isEqualTo("/tmp/ts.pass");
+                });
+    }
+
+    @RegisterForReflection(targets = NestedPayload.class)
+    static class AnnotatedHolder {
+        private String id;
+    }
+
+    static class NestedPayload {
+        private String detail;
     }
 }

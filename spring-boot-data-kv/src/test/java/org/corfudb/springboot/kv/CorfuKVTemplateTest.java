@@ -224,6 +224,47 @@ class CorfuKVTemplateTest {
     }
 
     @Test
+    void executeInTransactionDoesNotDoubleAbortWhenTxEndThrows() {
+        CorfuRuntime runtime = mock(CorfuRuntime.class);
+        ObjectsView objectsView = mock(ObjectsView.class);
+        when(runtime.getObjectsView()).thenReturn(objectsView);
+        when(objectsView.TXEnd()).thenThrow(new IllegalStateException("commit failed"));
+
+        InMemoryCorfuTable table = new InMemoryCorfuTable();
+        CorfuKVTemplate<String, String> template =
+                createTemplateWithMockedRuntime(runtime, objectsView, table);
+
+        assertThatThrownBy(() -> template.executeInTransaction(() -> "ok"))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("commit failed");
+
+        verify(objectsView).TXBegin();
+        verify(objectsView).TXEnd();
+        verify(objectsView, never()).TXAbort();
+    }
+
+    @Test
+    void autoConnectConnectsRuntimeLazilyOnFirstOperation() {
+        CorfuRuntime runtime = mock(CorfuRuntime.class);
+        ObjectsView objectsView = mock(ObjectsView.class);
+        @SuppressWarnings("unchecked")
+        PersistentCorfuTable<String, byte[]> mockTable = mock(PersistentCorfuTable.class);
+        SMRObject.Builder<PersistentCorfuTable<String, byte[]>> builder =
+                createBuilderMock(mockTable);
+
+        when(runtime.connect()).thenReturn(runtime);
+        when(runtime.getObjectsView()).thenReturn(objectsView);
+        when(objectsView.<PersistentCorfuTable<String, byte[]>>build()).thenReturn(builder);
+
+        CorfuKVTemplate<String, String> template = new CorfuKVTemplate<>(
+                runtime, "app", "auto", String.class, String.class, true, true);
+        verify(runtime, never()).connect();
+
+        template.put("k", "v");
+        verify(runtime).connect();
+    }
+
+    @Test
     void executeInTransactionRequiresRuntime() {
         InMemoryCorfuTable table = new InMemoryCorfuTable();
         CorfuKVTemplate<String, String> template =

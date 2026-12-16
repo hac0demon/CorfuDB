@@ -13,6 +13,7 @@ import org.corfudb.runtime.CorfuRuntime;
 import org.corfudb.runtime.collections.ICorfuTable;
 import org.corfudb.runtime.collections.PersistentCorfuTable;
 import org.corfudb.runtime.view.ObjectOpenOption;
+import org.corfudb.runtime.view.ObjectsView;
 import org.corfudb.util.serializer.Serializers;
 
 /**
@@ -250,19 +251,21 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
             throw new IllegalStateException(
                     "CorfuRuntime is required to execute transactions");
         }
-        runtime.getObjectsView().TXBegin();
+        ObjectsView objectsView = runtime.getObjectsView();
+        objectsView.TXBegin();
+        R result;
         try {
-            R result = action.get();
-            runtime.getObjectsView().TXEnd();
-            return result;
+            result = action.get();
         } catch (Throwable throwable) {
             try {
-                runtime.getObjectsView().TXAbort();
+                objectsView.TXAbort();
             } catch (Throwable abortFailure) {
                 throwable.addSuppressed(abortFailure);
             }
             throw throwable;
         }
+        objectsView.TXEnd();
+        return result;
     }
 
     private static String resolveStreamName(String namespace, String tableName) {
