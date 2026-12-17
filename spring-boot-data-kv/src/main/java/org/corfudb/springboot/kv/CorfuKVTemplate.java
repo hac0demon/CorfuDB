@@ -319,14 +319,15 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
             if (targetType == byte[].class) {
                 return targetType.cast(Arrays.copyOf(bytes, bytes.length));
             }
-            if (targetType == String.class) {
-                return targetType.cast(new String(bytes, StandardCharsets.UTF_8));
+            String text = new String(bytes, StandardCharsets.UTF_8);
+            if (targetType == String.class || targetType == Object.class) {
+                return targetType.cast(text);
             }
-            return decodeJson(new String(bytes, StandardCharsets.UTF_8), targetType);
+            return decodeJson(text, targetType);
         }
         if (valueType == String.class) {
             String text = new String(bytes, StandardCharsets.UTF_8);
-            if (targetType == String.class) {
+            if (targetType == String.class || targetType == Object.class) {
                 return targetType.cast(text);
             }
             if (targetType == byte[].class) {

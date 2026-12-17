@@ -144,7 +144,7 @@ CorfuDB's default `JsonSerializer` relies on runtime `Class.forName(...)` lookup
 
 1. **Primitive Corfu Table**: Opens `PersistentCorfuTable<String, String>` via `PersistentCorfuTable.<String, String>getTypeToken()` and `Serializers.PRIMITIVE`, keeping Corfu's SMR log layer completely free of reflection-based serializers.
 2. **ASCII-Safe Key Encoding**: Encodes UTF-8 key bytes (raw UTF-8 for `String` keys, Gson JSON UTF-8 for other key types) using URL-safe Base64 without padding, guaranteeing pure ASCII keys in `PersistentCorfuTable<String, String>`.
-3. **Explicit `Class<T>` Deserialization**: Encodes keys and values as URL-safe Base64 ASCII strings (UTF-8 text for `String`, raw bytes for `byte[]`, Gson UTF-8 JSON for other types) and deserializes with the caller's explicit `Class<T>` token via `get(key, targetType)`—never `Class.forName`. Untyped reads (`get(key)`, `find(key)`) return Gson's generic JSON model, where integral numbers are narrowed to `Long`.
+3. **Explicit `Class<T>` Deserialization**: Encodes keys and values as URL-safe Base64 ASCII strings (UTF-8 text for `String`, raw bytes for `byte[]`, Gson UTF-8 JSON for other types) and deserializes with the caller's explicit `Class<T>` token via `get(key, targetType)`—never `Class.forName`. Untyped reads (`get(key)`, `find(key)`) return Gson's generic JSON model, where integral numbers are narrowed to `Long`. On `String`- and `byte[]`-valued templates an explicit `Object.class` target returns the stored text unchanged instead of re-parsing it as JSON.
 
 ### Built-in Reachability Metadata and Spring AOT Hints
 

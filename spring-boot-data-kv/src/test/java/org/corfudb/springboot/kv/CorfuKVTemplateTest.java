@@ -161,6 +161,28 @@ class CorfuKVTemplateTest {
     }
 
     @Test
+    void untypedReadsOnStringTablesReturnStoredText() {
+        InMemoryCorfuTable table = new InMemoryCorfuTable();
+        CorfuKVTemplate<String, String> template =
+                new CorfuKVTemplate<>(table, String.class, String.class);
+
+        template.put("numeric", "123");
+        template.put("boolean", "true");
+        template.put("object", "{\"a\":1}");
+
+        assertThat(template.get("numeric", Object.class)).isEqualTo("123");
+        assertThat(template.get("boolean", Object.class)).isEqualTo("true");
+        assertThat(template.get("object", Object.class)).isEqualTo("{\"a\":1}");
+
+        InMemoryCorfuTable bytesTable = new InMemoryCorfuTable();
+        CorfuKVTemplate<String, byte[]> bytesTemplate =
+                new CorfuKVTemplate<>(bytesTable, String.class, byte[].class);
+        bytesTemplate.put("text", "plain-text".getBytes(StandardCharsets.UTF_8));
+
+        assertThat(bytesTemplate.get("text", Object.class)).isEqualTo("plain-text");
+    }
+
+    @Test
     void supportsNonStringKeysWithJsonEncoding() {
         InMemoryCorfuTable table = new InMemoryCorfuTable();
         CorfuKVTemplate<Integer, String> template =
