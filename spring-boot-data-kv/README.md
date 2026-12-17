@@ -7,7 +7,7 @@ Spring Boot auto-configuration and GraalVM Native Image–ready key-value templa
 `spring-boot-data-kv` integrates CorfuDB's distributed, strongly consistent `PersistentCorfuTable` into Spring Boot applications through an idiomatic key-value abstraction:
 
 - **`CorfuKVOperations<K, V>`**: Key-value contract offering `put`, `get`, typed `get(key, Class<T>)`, `find`, `delete`, `containsKey`, `keys`, `size`, `clear`, and `executeInTransaction`.
-- **`CorfuKVTemplate<K, V>`**: Default `CorfuKVOperations` implementation backed by `ICorfuTable<String, byte[]>` opened via `CorfuRuntime.getObjectsView().build()`.
+- **`CorfuKVTemplate<K, V>`**: Default `CorfuKVOperations` implementation backed by `ICorfuTable<String, String>` storing Base64-encoded keys and values, opened via `CorfuRuntime.getObjectsView().build()`.
 - **`CorfuKVEntry<V>`**: Optional `@RegisterForReflection` metadata wrapper carrying `key`, `value`, and `updatedAtEpochMillis`.
 - **`CorfuKVProperties`**: Externalized `@ConfigurationProperties(prefix = "corfu.kv")` settings for endpoints, stream naming, caching, startup connection, and TLS.
 - **`CorfuKVAutoConfiguration`**: Spring Boot `@AutoConfiguration` registering `CorfuRuntime` and `CorfuKVTemplate<String, Object>` beans when `CorfuRuntime` and `PersistentCorfuTable` are on the classpath.
@@ -142,9 +142,9 @@ For dedicated typed or string-only tables, instantiate `CorfuKVTemplate` directl
 
 CorfuDB's default `JsonSerializer` relies on runtime `Class.forName(...)` lookup of class names embedded in serialized payloads, which throws `UnsupportedOperationException` inside a GraalVM Native Image. `CorfuKVTemplate` eliminates dynamic classloading altogether:
 
-1. **Primitive Corfu Table**: Opens `PersistentCorfuTable<String, byte[]>` via `PersistentCorfuTable.<String, byte[]>getTypeToken()` and `Serializers.PRIMITIVE`, keeping Corfu's SMR log layer completely free of reflection-based serializers.
-2. **ASCII-Safe Key Encoding**: Encodes UTF-8 key bytes (raw UTF-8 for `String` keys, Gson JSON UTF-8 for other key types) using URL-safe Base64 without padding, guaranteeing pure ASCII keys in `PersistentCorfuTable<String, byte[]>`.
-3. **Explicit `Class<T>` Deserialization**: Encodes values as UTF-8 strings, defensive `byte[]` copies, or Gson UTF-8 JSON bytes and deserializes with the caller's explicit `Class<T>` token via `get(key, targetType)`—never `Class.forName`.
+1. **Primitive Corfu Table**: Opens `PersistentCorfuTable<String, String>` via `PersistentCorfuTable.<String, String>getTypeToken()` and `Serializers.PRIMITIVE`, keeping Corfu's SMR log layer completely free of reflection-based serializers.
+2. **ASCII-Safe Key Encoding**: Encodes UTF-8 key bytes (raw UTF-8 for `String` keys, Gson JSON UTF-8 for other key types) using URL-safe Base64 without padding, guaranteeing pure ASCII keys in `PersistentCorfuTable<String, String>`.
+3. **Explicit `Class<T>` Deserialization**: Encodes keys and values as URL-safe Base64 ASCII strings (UTF-8 text for `String`, raw bytes for `byte[]`, Gson UTF-8 JSON for other types) and deserializes with the caller's explicit `Class<T>` token via `get(key, targetType)`—never `Class.forName`. Untyped reads (`get(key)`, `find(key)`) return Gson's generic JSON model, where integral numbers are narrowed to `Long`.
 
 ### Built-in Reachability Metadata and Spring AOT Hints
 

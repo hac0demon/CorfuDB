@@ -112,6 +112,26 @@ class CorfuKVTemplateTest {
     }
 
     @Test
+    void untypedReadsPreserveIntegralNumberPrecision() {
+        InMemoryCorfuTable table = new InMemoryCorfuTable();
+        CorfuKVTemplate<String, Object> template =
+                new CorfuKVTemplate<>(table, String.class, Object.class);
+
+        long largeValue = 1234567890123L;
+        template.put("long-key", largeValue);
+
+        assertThat(template.get("long-key")).isEqualTo(largeValue);
+        assertThat(template.find("long-key")).contains(largeValue);
+        assertThat(template.get("long-key", Long.class)).isEqualTo(largeValue);
+        assertThat(template.get("long-key", String.class)).isEqualTo("1234567890123");
+
+        template.put("double-key", 1.5d);
+        assertThat(template.get("double-key")).isEqualTo(1.5d);
+        template.put("boolean-key", true);
+        assertThat(template.get("boolean-key")).isEqualTo(true);
+    }
+
+    @Test
     void supportsStringTemplateByteArrayCopiesAndUnicodeKeys() {
         InMemoryCorfuTable bytesTable = new InMemoryCorfuTable();
         CorfuKVTemplate<String, byte[]> bytesTemplate =
@@ -277,7 +297,7 @@ class CorfuKVTemplateTest {
 
         when(runtime.connect()).thenReturn(runtime);
         when(runtime.getObjectsView()).thenReturn(objectsView);
-        when(objectsView.<PersistentCorfuTable<String, byte[]>>build()).thenReturn(builder);
+        when(objectsView.<PersistentCorfuTable<String, String>>build()).thenReturn(builder);
 
         CorfuKVTemplate<String, String> template = new CorfuKVTemplate<>(
                 runtime, "app", "auto", String.class, String.class, true, true);
@@ -308,7 +328,7 @@ class CorfuKVTemplateTest {
                 createBuilderMock(mockTable);
 
         when(runtime.getObjectsView()).thenReturn(objectsView);
-        when(objectsView.<PersistentCorfuTable<String, byte[]>>build()).thenReturn(builder);
+        when(objectsView.<PersistentCorfuTable<String, String>>build()).thenReturn(builder);
 
         CorfuKVTemplate<String, String> template = new CorfuKVTemplate<>(
                 runtime, "app", "items", String.class, String.class, false, false);
@@ -355,7 +375,7 @@ class CorfuKVTemplateTest {
 
         SMRObject.Builder<PersistentCorfuTable<String, String>> builder =
                 createBuilderMock(proxyTable);
-        when(objectsView.<PersistentCorfuTable<String, byte[]>>build()).thenReturn(builder);
+        when(objectsView.<PersistentCorfuTable<String, String>>build()).thenReturn(builder);
 
         return new CorfuKVTemplate<>(
                 runtime, "default", "tx-table", String.class, String.class, true, false);

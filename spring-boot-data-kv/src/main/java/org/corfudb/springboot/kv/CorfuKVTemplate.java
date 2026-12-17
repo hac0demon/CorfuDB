@@ -1,8 +1,9 @@
 package org.corfudb.springboot.kv;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Base64;
@@ -321,7 +322,7 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
             if (targetType == String.class) {
                 return targetType.cast(new String(bytes, StandardCharsets.UTF_8));
             }
-            return gson.fromJson(new String(bytes, StandardCharsets.UTF_8), targetType);
+            return decodeJson(new String(bytes, StandardCharsets.UTF_8), targetType);
         }
         if (valueType == String.class) {
             String text = new String(bytes, StandardCharsets.UTF_8);
@@ -331,8 +332,38 @@ public class CorfuKVTemplate<K, V> implements CorfuKVOperations<K, V> {
             if (targetType == byte[].class) {
                 return targetType.cast(Arrays.copyOf(bytes, bytes.length));
             }
-            return gson.fromJson(text, targetType);
+            return decodeJson(text, targetType);
         }
-        return gson.fromJson(new String(bytes, StandardCharsets.UTF_8), targetType);
+        return decodeJson(new String(bytes, StandardCharsets.UTF_8), targetType);
+    }
+
+    private <T> T decodeJson(String text, Class<T> targetType) {
+        if (targetType == Object.class) {
+            return targetType.cast(parseUntypedJson(text));
+        }
+        return gson.fromJson(text, targetType);
+    }
+
+    private Object parseUntypedJson(String text) {
+        JsonElement element = JsonParser.parseString(text);
+        if (!element.isJsonPrimitive()) {
+            return gson.fromJson(element, Object.class);
+        }
+        JsonPrimitive primitive = element.getAsJsonPrimitive();
+        if (primitive.isNumber()) {
+            String literal = primitive.getAsString();
+            if (literal.indexOf('.') < 0 && literal.indexOf('e') < 0 && literal.indexOf('E') < 0) {
+                try {
+                    return Long.valueOf(literal);
+                } catch (NumberFormatException ignored) {
+                    return primitive.getAsDouble();
+                }
+            }
+            return primitive.getAsDouble();
+        }
+        if (primitive.isBoolean()) {
+            return primitive.getAsBoolean();
+        }
+        return primitive.getAsString();
     }
 }
